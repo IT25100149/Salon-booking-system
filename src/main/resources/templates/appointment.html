@@ -1,0 +1,72 @@
+<!-- appointment.html -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Book Appointment</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    Salon Booking System
+</nav>
+
+<form id="appointmentForm">
+
+    <h1>Book Appointment</h1>
+
+    <label>Date:</label>
+    <input type="date" id="date" required>
+
+    <label>Time:</label>
+    <input type="time" id="time" required>
+
+    <label>Customer ID:</label>
+    <input type="number" id="customerId" required>
+
+    <button type="submit">Book Appointment</button>
+
+    <p id="result"></p>
+
+</form>
+
+<script>
+
+document.getElementById("appointmentForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const appointment = {
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value + ":00",
+        status: "PENDING",
+        customer: {
+            id: document.getElementById("customerId").value
+        }
+    };
+
+    const response = await fetch("/appointments", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(appointment)
+    });
+
+    const text = await response.text();
+
+    document.getElementById("result").innerText = text;
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Customer Login</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Salon Booking</div>
+</nav>
+
+<form id="loginForm">
+
+    <h1>Customer Login</h1>
+
+    <label>Customer ID</label>
+
+    <input type="number" id="customerId" required>
+
+    <button type="submit">Login</button>
+
+</form>
+
+<script>
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const customerId =
+        document.getElementById("customerId").value;
+
+    window.location.href =
+        "/dashboard/" + customerId;
+});
+
+</script>
+
+</body>
+
+</html>
